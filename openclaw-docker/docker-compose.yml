@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  openclaw:
+    build: .
+    container_name: clawvest-openclaw
+    ports:
+      - "127.0.0.1:18789:18789"
+    volumes:
+      - ../skills:/skills:ro
+    environment:
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:-clawvest-dev-token}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+    read_only: true
+    tmpfs:
+      - /tmp:size=64M
+      - /home/openclawuser/.openclaw:size=128M
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 512M

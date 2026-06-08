@@ -1,0 +1,1 @@
+ALTER TABLE space_folders ADD COLUMN allow_ai INTEGER NOT NULL DEFAULT 0;

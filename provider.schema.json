@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "provider_type": "clawvest",
+  "catalog": {
+    "display_name": "小投虾",
+    "description": "AI-driven investor-project matching platform",
+    "badge": "MATCH",
+    "icon": "XT",
+    "icon_path": "assets/icon.svg",
+    "accent": "#FF6B35"
+  },
+  "config_schema": {
+    "default_auth_type": "credential",
+    "auth_modes": {
+      "credential": {
+        "required_fields": ["username", "password"]
+      }
+    },
+    "fields": [
+      {
+        "name": "database_path",
+        "type": "text",
+        "required": true,
+        "scope": "instance",
+        "default": "./data/clawvest.db",
+        "label": "Database Path",
+        "sensitive": false,
+        "auth_types": ["credential"]
+      },
+      {
+        "name": "llm_base_url",
+        "type": "url",
+        "required": true,
+        "scope": "instance",
+        "default": "https://api.openai.com/v1",
+        "label": "LLM Base URL",
+        "placeholder": "https://api.openai.com/v1",
+        "sensitive": false,
+        "auth_types": ["credential"]
+      },
+      {
+        "name": "llm_api_key",
+        "type": "password",
+        "required": true,
+        "scope": "instance",
+        "label": "LLM API Key",
+        "sensitive": true,
+        "auth_types": ["credential"]
+      },
+      {
+        "name": "llm_model",
+        "type": "text",
+        "required": true,
+        "scope": "instance",
+        "default": "gpt-4o-mini",
+        "label": "LLM Model",
+        "sensitive": false,
+        "auth_types": ["credential"]
+      },
+      {
+        "name": "jwt_secret",
+        "type": "password",
+        "required": true,
+        "scope": "instance",
+        "label": "JWT Secret",
+        "sensitive": true,
+        "auth_types": ["credential"]
+      },
+      {
+        "name": "upload_dir",
+        "type": "text",
+        "required": true,
+        "scope": "instance",
+        "default": "./uploads",
+        "label": "Upload Directory",
+        "sensitive": false,
+        "auth_types": ["credential"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://openclaw.ai/schemas/openclaw.json",
+  "gateway": {
+    "port": 18789,
+    "host": "0.0.0.0",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    }
+  },
+  "models": {
+    "mode": "replace",
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com/v1",
+        "apiKey": "${DEEPSEEK_API_KEY}",
+        "api": "openai-chat",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "reasoning": false,
+            "input": "text",
+            "cost": { "input": 0, "output": 0, "cacheRead": 0 }
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": "deepseek/deepseek-v4-flash",
+      "workspace": "/skills"
+    },
+    "entries": {
+      "clawvest": {
+        "model": "deepseek/deepseek-v4-flash",
+        "workspace": "/skills"
+      }
+    }
+  },
+  "skills": {
+    "load": {
+      "extraDirs": ["/skills"]
+    }
+  }
+}
